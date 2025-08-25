@@ -1,0 +1,65 @@
+{"level":"info","message":"🚀 TokenEstate API server started on port 8000","service":"tokenestate-backend","timestamp":"2025-08-25T15:36:31.787Z"}
+{"level":"info","message":"🏠 Environment: development","service":"tokenestate-backend","timestamp":"2025-08-25T15:36:31.790Z"}
+{"level":"info","message":"🔗 Health check: http://localhost:8000/health","service":"tokenestate-backend","timestamp":"2025-08-25T15:36:31.791Z"}
+{"level":"info","message":"SIGINT received, shutting down gracefully","service":"tokenestate-backend","timestamp":"2025-08-25T15:37:07.450Z"}
+{"level":"info","message":"🚀 TokenEstate API server started on port 8000","service":"tokenestate-backend","timestamp":"2025-08-25T15:37:35.961Z"}
+{"level":"info","message":"🏠 Environment: development","service":"tokenestate-backend","timestamp":"2025-08-25T15:37:35.965Z"}
+{"level":"info","message":"🔗 Health check: http://localhost:8000/health","service":"tokenestate-backend","timestamp":"2025-08-25T15:37:35.965Z"}
+{"level":"info","message":"SIGINT received, shutting down gracefully","service":"tokenestate-backend","timestamp":"2025-08-25T15:37:49.245Z"}
+{"level":"info","message":"🚀 TokenEstate API server started on port 8000","service":"tokenestate-backend","timestamp":"2025-08-25T15:38:06.431Z"}
+{"level":"info","message":"🏠 Environment: development","service":"tokenestate-backend","timestamp":"2025-08-25T15:38:06.434Z"}
+{"level":"info","message":"🔗 Health check: http://localhost:8000/health","service":"tokenestate-backend","timestamp":"2025-08-25T15:38:06.435Z"}
+{"level":"info","message":"::1 - - [25/Aug/2025:15:38:53 +0000] \"GET / HTTP/1.1\" 404 53 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36\"","service":"tokenestate-backend","timestamp":"2025-08-25T15:38:53.956Z"}
+{"level":"info","message":"::1 - - [25/Aug/2025:15:38:54 +0000] \"GET /favicon.ico HTTP/1.1\" 404 64 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36\"","service":"tokenestate-backend","timestamp":"2025-08-25T15:38:54.054Z"}
+{"level":"info","message":"🚀 TokenEstate API server started on port 8000","service":"tokenestate-backend","timestamp":"2025-08-25T15:39:50.398Z"}
+{"level":"info","message":"🏠 Environment: development","service":"tokenestate-backend","timestamp":"2025-08-25T15:39:50.401Z"}
+{"level":"info","message":"🔗 Health check: http://localhost:8000/health","service":"tokenestate-backend","timestamp":"2025-08-25T15:39:50.402Z"}
+{"level":"info","message":"SIGINT received, shutting down gracefully","service":"tokenestate-backend","timestamp":"2025-08-25T15:40:27.627Z"}
+{"level":"info","message":"🚀 TokenEstate API server started on port 8000","service":"tokenestate-backend","timestamp":"2025-08-25T15:40:41.045Z"}
+{"level":"info","message":"🏠 Environment: development","service":"tokenestate-backend","timestamp":"2025-08-25T15:40:41.048Z"}
+{"level":"info","message":"🔗 Health check: http://localhost:8000/health","service":"tokenestate-backend","timestamp":"2025-08-25T15:40:41.048Z"}
+{"level":"info","message":"🚀 TokenEstate API server started on port 8000","service":"tokenestate-backend","timestamp":"2025-08-25T15:46:26.100Z"}
+{"level":"info","message":"🏠 Environment: development","service":"tokenestate-backend","timestamp":"2025-08-25T15:46:26.103Z"}
+{"level":"info","message":"🔗 Health check: http://localhost:8000/health","service":"tokenestate-backend","timestamp":"2025-08-25T15:46:26.103Z"}
+{"level":"info","message":"::1 - - [25/Aug/2025:15:49:22 +0000] \"GET /health HTTP/1.1\" 200 105 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36\"","service":"tokenestate-backend","timestamp":"2025-08-25T15:49:22.156Z"}
+{"level":"info","message":"::1 - - [25/Aug/2025:15:49:23 +0000] \"GET /health HTTP/1.1\" 200 105 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36\"","service":"tokenestate-backend","timestamp":"2025-08-25T15:49:23.841Z"}
+{"level":"info","message":"::1 - - [25/Aug/2025:15:49:24 +0000] \"GET /health HTTP/1.1\" 200 105 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36\"","service":"tokenestate-backend","timestamp":"2025-08-25T15:49:24.272Z"}
+{"level":"info","message":"🚀 TokenEstate API server started on port 8000","service":"tokenestate-backend","timestamp":"2025-08-25T15:54:39.219Z"}
+{"level":"info","message":"🏠 Environment: development","service":"tokenestate-backend","timestamp":"2025-08-25T15:54:39.223Z"}
+{"level":"info","message":"🔗 Health check: http://localhost:8000/health","service":"tokenestate-backend","timestamp":"2025-08-25T15:54:39.224Z"}
+{"level":"info","message":"🚀 TokenEstate API server started on port 8000","service":"tokenestate-backend","timestamp":"2025-08-25T15:57:41.108Z"}
+{"level":"info","message":"🏠 Environment: development","service":"tokenestate-backend","timestamp":"2025-08-25T15:57:41.112Z"}
+{"level":"info","message":"🔗 Health check: http://localhost:8000/health","service":"tokenestate-backend","timestamp":"2025-08-25T15:57:41.112Z"}
+{"level":"info","message":"::1 - - [25/Aug/2025:16:01:27 +0000] \"GET /health HTTP/1.1\" 200 105 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36\"","service":"tokenestate-backend","timestamp":"2025-08-25T16:01:27.262Z"}
+{"level":"info","message":"::1 - - [25/Aug/2025:16:02:08 +0000] \"GET /health HTTP/1.1\" 200 105 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36\"","service":"tokenestate-backend","timestamp":"2025-08-25T16:02:08.593Z"}
+{"level":"info","message":"::1 - - [25/Aug/2025:16:02:15 +0000] \"GET /api/users HTTP/1.1\" 404 62 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36\"","service":"tokenestate-backend","timestamp":"2025-08-25T16:02:15.771Z"}
+{"level":"info","message":"SIGINT received, shutting down gracefully","service":"tokenestate-backend","timestamp":"2025-08-25T16:02:45.854Z"}
+{"level":"info","message":"SIGINT received, shutting down gracefully","service":"tokenestate-backend","timestamp":"2025-08-25T16:02:59.145Z"}
+{"level":"info","message":"🚀 TokenEstate API server started on port 8000","service":"tokenestate-backend","timestamp":"2025-08-25T16:03:12.807Z"}
+{"level":"info","message":"🏠 Environment: development","service":"tokenestate-backend","timestamp":"2025-08-25T16:03:12.810Z"}
+{"level":"info","message":"🔗 Health check: http://localhost:8000/health","service":"tokenestate-backend","timestamp":"2025-08-25T16:03:12.811Z"}
+{"level":"info","message":"Process terminated","service":"tokenestate-backend","timestamp":"2025-08-25T16:03:23.348Z"}
+{"level":"info","message":"🚀 TokenEstate API server started on port 8000","service":"tokenestate-backend","timestamp":"2025-08-25T16:14:02.299Z"}
+{"level":"info","message":"🏠 Environment: development","service":"tokenestate-backend","timestamp":"2025-08-25T16:14:02.302Z"}
+{"level":"info","message":"🔗 Health check: http://localhost:8000/health","service":"tokenestate-backend","timestamp":"2025-08-25T16:14:02.302Z"}
+{"level":"info","message":"SIGINT received, shutting down gracefully","service":"tokenestate-backend","timestamp":"2025-08-25T16:14:35.005Z"}
+{"level":"info","message":"🚀 TokenEstate API server started on port 8000","service":"tokenestate-backend","timestamp":"2025-08-25T16:14:48.545Z"}
+{"level":"info","message":"🏠 Environment: development","service":"tokenestate-backend","timestamp":"2025-08-25T16:14:48.549Z"}
+{"level":"info","message":"🔗 Health check: http://localhost:8000/health","service":"tokenestate-backend","timestamp":"2025-08-25T16:14:48.549Z"}
+{"level":"info","message":"🚀 TokenEstate API server started on port 8000","service":"tokenestate-backend","timestamp":"2025-08-25T19:37:39.281Z"}
+{"level":"info","message":"🏠 Environment: development","service":"tokenestate-backend","timestamp":"2025-08-25T19:37:39.284Z"}
+{"level":"info","message":"🔗 Health check: http://localhost:8000/health","service":"tokenestate-backend","timestamp":"2025-08-25T19:37:39.285Z"}
+{"level":"info","message":"🚀 TokenEstate API server started on port 8000","service":"tokenestate-backend","timestamp":"2025-08-25T23:23:59.394Z"}
+{"level":"info","message":"🏠 Environment: development","service":"tokenestate-backend","timestamp":"2025-08-25T23:23:59.409Z"}
+{"level":"info","message":"🔗 Health check: http://localhost:8000/health","service":"tokenestate-backend","timestamp":"2025-08-25T23:23:59.411Z"}
+{"level":"info","message":"SIGINT received, shutting down gracefully","service":"tokenestate-backend","timestamp":"2025-08-25T23:24:21.289Z"}
+{"level":"info","message":"🚀 TokenEstate API server started on port 8000","service":"tokenestate-backend","timestamp":"2025-08-25T23:24:38.082Z"}
+{"level":"info","message":"🏠 Environment: development","service":"tokenestate-backend","timestamp":"2025-08-25T23:24:38.086Z"}
+{"level":"info","message":"🔗 Health check: http://localhost:8000/health","service":"tokenestate-backend","timestamp":"2025-08-25T23:24:38.086Z"}
+{"level":"info","message":"SIGINT received, shutting down gracefully","service":"tokenestate-backend","timestamp":"2025-08-25T23:29:23.033Z"}
+{"level":"info","message":"🚀 TokenEstate API server started on port 8000","service":"tokenestate-backend","timestamp":"2025-08-25T23:30:28.802Z"}
+{"level":"info","message":"🏠 Environment: development","service":"tokenestate-backend","timestamp":"2025-08-25T23:30:28.807Z"}
+{"level":"info","message":"🔗 Health check: http://localhost:8000/health","service":"tokenestate-backend","timestamp":"2025-08-25T23:30:28.808Z"}
+{"level":"info","message":"🚀 TokenEstate API server started on port 8000","service":"tokenestate-backend","timestamp":"2025-08-25T23:32:01.561Z"}
+{"level":"info","message":"🏠 Environment: development","service":"tokenestate-backend","timestamp":"2025-08-25T23:32:01.571Z"}
+{"level":"info","message":"🔗 Health check: http://localhost:8000/health","service":"tokenestate-backend","timestamp":"2025-08-25T23:32:01.572Z"}

@@ -1,0 +1,35 @@
+{
+  "admin": "andr1...",
+  "platformFee": "0.025",
+  "minInvestment": "1000000000",
+  "maxOwnership": "0.20",
+  "properties": [
+    {
+      "name": "Downtown Manhattan Office Complex",
+      "address": "123 Wall Street, New York, NY 10005",
+      "totalValue": "25000000000000",
+      "totalTokens": "25000",
+      "expectedYield": "0.075",
+      "manager": "andr1...",
+      "metadataUri": "ipfs://QmExampleHash1"
+    },
+    {
+      "name": "Luxury Residential Tower",
+      "address": "456 Park Avenue, New York, NY 10022",
+      "totalValue": "50000000000000",
+      "totalTokens": "50000",
+      "expectedYield": "0.065",
+      "manager": "andr1...",
+      "metadataUri": "ipfs://QmExampleHash2"
+    },
+    {
+      "name": "Industrial Warehouse Complex",
+      "address": "789 Industrial Blvd, Queens, NY 11101",
+      "totalValue": "15000000000000",
+      "totalTokens": "15000",
+      "expectedYield": "0.085",
+      "manager": "andr1...",
+      "metadataUri": "ipfs://QmExampleHash3"
+    }
+  ]
+}

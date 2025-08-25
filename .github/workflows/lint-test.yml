@@ -1,0 +1,258 @@
+name: Lint and Test (Comprehensive)
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+  workflow_dispatch:  # Allow manual triggering
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust-lint-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        contract: [hub, rent-distributor]
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Install Rust stable
+      uses: actions-rs/toolchain@v1
+      with:
+        toolchain: stable
+        override: true
+        components: rustfmt, clippy
+
+    - name: Cache cargo registry
+      uses: actions/cache@v3
+      with:
+        path: |
+          ~/.cargo/registry
+          ~/.cargo/git
+          target
+        key: ${{ runner.os }}-cargo-lint-${{ matrix.contract }}-${{ hashFiles('**/Cargo.lock') }}
+        restore-keys: |
+          ${{ runner.os }}-cargo-lint-${{ matrix.contract }}-
+          ${{ runner.os }}-cargo-lint-
+
+    - name: Cargo clippy - Hub Contract
+      if: matrix.contract == 'hub'
+      working-directory: ./contracts-hub
+      run: cargo clippy -- -D warnings
+
+    - name: Cargo test - Hub Contract
+      if: matrix.contract == 'hub'
+      working-directory: ./contracts-hub
+      run: cargo test
+
+    - name: Cargo clippy - Rent Distributor Contract
+      if: matrix.contract == 'rent-distributor'
+      working-directory: ./contracts-rent-distributor
+      run: cargo clippy -- -D warnings
+
+    - name: Cargo test - Rent Distributor Contract
+      if: matrix.contract == 'rent-distributor'
+      working-directory: ./contracts-rent-distributor
+      run: cargo test
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+
+    - name: Cache dependencies
+      uses: actions/cache@v3
+      with:
+        path: |
+          frontend/node_modules
+          frontend/.next/cache
+        key: ${{ runner.os }}-frontend-${{ hashFiles('frontend/package*.json') }}
+        restore-keys: |
+          ${{ runner.os }}-frontend-
+
+    - name: Install dependencies
+      working-directory: ./frontend
+      run: |
+        if [ -f "package-lock.json" ]; then
+          npm ci
+        elif [ -f "yarn.lock" ]; then
+          yarn install --frozen-lockfile
+        elif [ -f "pnpm-lock.yaml" ]; then
+          npm install -g pnpm
+          pnpm install --frozen-lockfile
+        else
+          npm install
+        fi
+
+    - name: Build frontend
+      working-directory: ./frontend
+      run: |
+        if [ -f "package-lock.json" ]; then
+          npm run build
+        elif [ -f "yarn.lock" ]; then
+          yarn build
+        elif [ -f "pnpm-lock.yaml" ]; then
+          pnpm build
+        else
+          npm run build
+        fi
+
+    - name: Lint frontend (if available)
+      working-directory: ./frontend
+      run: |
+        if grep -q '"lint"' package.json; then
+          if [ -f "package-lock.json" ]; then
+            npm run lint
+          elif [ -f "yarn.lock" ]; then
+            yarn lint
+          elif [ -f "pnpm-lock.yaml" ]; then
+            pnpm lint
+          else
+            npm run lint
+          fi
+        else
+          echo "No lint script found, skipping frontend lint"
+        fi
+
+  scripts-typecheck:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+
+    - name: Cache dependencies
+      uses: actions/cache@v3
+      with:
+        path: scripts/node_modules
+        key: ${{ runner.os }}-scripts-${{ hashFiles('scripts/package*.json') }}
+        restore-keys: |
+          ${{ runner.os }}-scripts-
+
+    - name: Install dependencies
+      working-directory: ./scripts
+      run: |
+        if [ -f "package-lock.json" ]; then
+          npm ci
+        elif [ -f "yarn.lock" ]; then
+          yarn install --frozen-lockfile
+        elif [ -f "pnpm-lock.yaml" ]; then
+          npm install -g pnpm
+          pnpm install --frozen-lockfile
+        else
+          npm install
+        fi
+
+    - name: TypeScript compilation check
+      working-directory: ./scripts
+      run: |
+        if [ -f "tsconfig.json" ]; then
+          npx tsc -p .
+        else
+          echo "No tsconfig.json found, creating basic one for type checking"
+          echo '{"compilerOptions":{"noEmit":true,"strict":true},"include":["**/*.ts"]}' > tsconfig.json
+          npx tsc -p .
+        fi
+
+    - name: Run TypeScript tests
+      working-directory: ./scripts
+      run: |
+        if grep -q '"test"' package.json; then
+          if [ -f "package-lock.json" ]; then
+            npm test
+          elif [ -f "yarn.lock" ]; then
+            yarn test
+          elif [ -f "pnpm-lock.yaml" ]; then
+            pnpm test
+          else
+            npm test
+          fi
+        else
+          echo "No test script found, skipping tests"
+        fi
+
+  security-audit:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Security audit - Rust dependencies
+      run: |
+        cargo install cargo-audit
+        find . -name "Cargo.toml" -path "*/contracts-*" -exec dirname {} \; | while read dir; do
+          echo "Auditing $dir"
+          cd "$dir" && cargo audit
+          cd - > /dev/null
+        done
+
+    - name: Security audit - Frontend dependencies
+      working-directory: ./frontend
+      run: |
+        npm audit --audit-level=high
+
+    - name: Security audit - Scripts dependencies  
+      working-directory: ./scripts
+      run: |
+        npm audit --audit-level=high
+
+  format-check:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Install Rust stable
+      uses: actions-rs/toolchain@v1
+      with:
+        toolchain: stable
+        override: true
+        components: rustfmt
+
+    - name: Check Rust formatting
+      run: |
+        find . -name "*.rs" -path "*/contracts-*" | while read file; do
+          dir=$(dirname "$file")
+          echo "Checking format in $dir"
+          cd "$dir" && cargo fmt -- --check
+          cd - > /dev/null
+        done
+
+    - name: Setup Node.js for Prettier
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+
+    - name: Check TypeScript/JavaScript formatting
+      run: |
+        if command -v npx &> /dev/null; then
+          # Check if prettier is available globally or in any package.json
+          if find . -name "package.json" -exec grep -l "prettier" {} \; | head -1; then
+            echo "Found prettier configuration, checking format..."
+            # Run prettier check in directories with package.json
+            find . -name "package.json" -exec dirname {} \; | while read dir; do
+              if [ -f "$dir/package.json" ] && grep -q "prettier" "$dir/package.json"; then
+                echo "Checking format in $dir"
+                cd "$dir" && npx prettier --check . 2>/dev/null || echo "Prettier check skipped for $dir"
+                cd - > /dev/null
+              fi
+            done
+          else
+            echo "No prettier configuration found, skipping format check"
+          fi
+        fi

@@ -1,0 +1,42 @@
+[workspace]
+members = [
+    "property-token",
+    "marketplace",
+    "governance",
+    "yield-distributor"
+]
+
+[workspace.dependencies]
+# Andromeda dependencies
+andromeda-std = "0.1.0"
+andromeda-app = "0.1.0"
+
+# CosmWasm dependencies
+cosmwasm-std = "1.5.0"
+cosmwasm-schema = "1.5.0"
+cw-storage-plus = "1.2.0"
+cw2 = "1.1.0"
+cw721 = "0.18.0"
+cw721-base = "0.18.0"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Testing
+cw-multi-test = "0.20.0"
+
+# Utilities
+thiserror = "1.0"
+cosmwasm-storage = "1.5.0"
+
+[profile.release]
+opt-level = 3
+debug = false
+rpath = false
+lto = true
+debug-assertions = false
+codegen-units = 1
+panic = 'abort'
+incremental = false
+overflow-checks = true

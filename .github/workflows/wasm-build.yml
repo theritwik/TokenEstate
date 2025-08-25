@@ -1,0 +1,119 @@
+name: WASM Build (Nightly)
+
+on:
+  push:
+    branches: [ main, develop ]
+    paths:
+      - 'contracts-hub/**'
+      - 'contracts-rent-distributor/**'
+      - 'contracts-utils/**'
+      - '.github/workflows/wasm-build.yml'
+  pull_request:
+    branches: [ main, develop ]
+    paths:
+      - 'contracts-hub/**'
+      - 'contracts-rent-distributor/**'
+      - 'contracts-utils/**'
+      - '.github/workflows/wasm-build.yml'
+  workflow_dispatch:  # Allow manual triggering
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build-wasm:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        contract: [hub, rent-distributor]
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Install Rust nightly
+      uses: actions-rs/toolchain@v1
+      with:
+        toolchain: nightly
+        target: wasm32-unknown-unknown
+        override: true
+        components: rustfmt, clippy
+
+    - name: Cache cargo registry
+      uses: actions/cache@v3
+      with:
+        path: |
+          ~/.cargo/registry
+          ~/.cargo/git
+          target
+        key: ${{ runner.os }}-cargo-${{ matrix.contract }}-${{ hashFiles('**/Cargo.lock') }}
+        restore-keys: |
+          ${{ runner.os }}-cargo-${{ matrix.contract }}-
+          ${{ runner.os }}-cargo-
+
+    - name: Install cosmwasm tools
+      run: |
+        cargo install cosmwasm-check
+        # cargo install cargo-generate --features vendored-openssl || true
+
+    - name: Build WASM - Hub Contract
+      if: matrix.contract == 'hub'
+      working-directory: ./contracts-hub
+      run: |
+        RUSTFLAGS='-C link-arg=-s' cargo build --release --target wasm32-unknown-unknown
+        cosmwasm-check target/wasm32-unknown-unknown/release/contracts_hub.wasm
+        ls -la target/wasm32-unknown-unknown/release/
+
+    - name: Build WASM - Rent Distributor Contract
+      if: matrix.contract == 'rent-distributor'
+      working-directory: ./contracts-rent-distributor
+      run: |
+        RUSTFLAGS='-C link-arg=-s' cargo build --release --target wasm32-unknown-unknown
+        cosmwasm-check target/wasm32-unknown-unknown/release/contracts_rent_distributor.wasm
+        ls -la target/wasm32-unknown-unknown/release/
+
+    - name: Upload WASM artifacts - Hub
+      if: matrix.contract == 'hub'
+      uses: actions/upload-artifact@v3
+      with:
+        name: tokenestate-hub-wasm
+        path: |
+          contracts-hub/target/wasm32-unknown-unknown/release/*.wasm
+          contracts-hub/target/wasm32-unknown-unknown/release/*.wasm.gz
+        retention-days: 30
+
+    - name: Upload WASM artifacts - Rent Distributor
+      if: matrix.contract == 'rent-distributor'
+      uses: actions/upload-artifact@v3
+      with:
+        name: tokenestate-rent-distributor-wasm
+        path: |
+          contracts-rent-distributor/target/wasm32-unknown-unknown/release/*.wasm
+          contracts-rent-distributor/target/wasm32-unknown-unknown/release/*.wasm.gz
+        retention-days: 30
+
+  collect-artifacts:
+    runs-on: ubuntu-latest
+    needs: build-wasm
+    steps:
+    - name: Download all artifacts
+      uses: actions/download-artifact@v3
+
+    - name: List all WASM files
+      run: |
+        echo "Built WASM contracts:"
+        find . -name "*.wasm" -type f -exec ls -la {} \;
+        echo ""
+        echo "Checking WASM files with cosmwasm-check:"
+        find . -name "*.wasm" -type f -exec cosmwasm-check {} \;
+        echo ""
+        echo "Compressed WASM files:"
+        find . -name "*.wasm.gz" -type f -exec ls -la {} \;
+
+    - name: Upload combined artifacts
+      uses: actions/upload-artifact@v3
+      with:
+        name: tokenestate-all-contracts
+        path: |
+          tokenestate-*-wasm/
+        retention-days: 90

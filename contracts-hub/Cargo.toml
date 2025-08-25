@@ -1,0 +1,39 @@
+[package]
+name = "contracts-hub"
+version = "0.1.0"
+edition = "2021"
+description = "Central property orchestrator for TokenEstate platform"
+authors = ["TokenEstate Team"]
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+# Enable backtraces for better error debugging
+backtraces = ["cosmwasm-std/backtraces"]
+# Import feature from cosmwasm-std
+library = []
+
+[dependencies]
+cosmwasm-std = { version = "1.5", features = ["staking"] }
+cosmwasm-schema = { version = "1.5" }
+cw-storage-plus = "1.2"
+cw2 = "1.1"
+cw721 = "0.18"
+cw721-base = { version = "0.18", features = ["library"] }
+schemars = "0.8"
+serde = { version = "1.0", default-features = false, features = ["derive"] }
+thiserror = "1.0"
+
+# Andromeda dependencies
+andromeda-std = { git = "https://github.com/andromedaprotocol/andromeda-core", branch = "development" }
+andromeda-modules = { git = "https://github.com/andromedaprotocol/andromeda-core", branch = "development" }
+
+# Internal dependencies
+contracts-utils = { path = "../contracts-utils" }
+
+[dev-dependencies]
+cw-multi-test = "0.20"
+cosmwasm-schema = "1.5"

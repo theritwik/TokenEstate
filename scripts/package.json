@@ -1,0 +1,52 @@
+{
+  "name": "tokenestate-scripts",
+  "version": "1.0.0",
+  "description": "TypeScript scripts for TokenEstate platform deployment and interaction",
+  "main": "index.js",
+  "scripts": {
+    "deploy": "ts-node deploy.ts",
+    "deploy:dry": "ts-node deploy.ts dry-run",
+    "create-property": "ts-node createProperty.ts",
+    "mint": "ts-node primaryMint.ts",
+    "deposit-rent": "ts-node depositRent.ts",
+    "marketplace": "ts-node marketplace.ts",
+    "ipfs": "ts-node ipfs.ts",
+    "build": "tsc",
+    "type-check": "tsc --noEmit",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
+  },
+  "keywords": [
+    "cosmos",
+    "cosmwasm",
+    "andromeda",
+    "real-estate",
+    "tokenization",
+    "blockchain"
+  ],
+  "author": "TokenEstate Team",
+  "license": "MIT",
+  "dependencies": {
+    "@cosmjs/proto-signing": "^0.32.2",
+    "@cosmjs/stargate": "^0.32.2",
+    "@cosmjs/cosmwasm-stargate": "^0.32.2",
+    "@cosmjs/encoding": "^0.32.2",
+    "@cosmjs/crypto": "^0.32.2",
+    "dotenv": "^16.3.1",
+    "fs-extra": "^11.1.1",
+    "ipfs-http-client": "^60.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.5.0",
+    "@types/fs-extra": "^11.0.1",
+    "ts-node": "^10.9.1",
+    "typescript": "^5.1.6",
+    "jest": "^29.6.2",
+    "@types/jest": "^29.5.3",
+    "ts-jest": "^29.1.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

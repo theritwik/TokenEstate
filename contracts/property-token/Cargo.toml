@@ -1,0 +1,37 @@
+[package]
+name = "property-token"
+version = "1.0.0"
+edition = "2021"
+description = "TokenEstate property tokenization contract using Andromeda ADO"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# Add feature to reduce compiled wasm size
+library = []
+# Enable when you want to use backtraces
+backtraces = ["cosmwasm-std/backtraces"]
+
+[dependencies]
+# Andromeda ADO dependencies
+andromeda-std = { workspace = true }
+andromeda-app = { workspace = true }
+
+# CosmWasm core dependencies
+cosmwasm-std = { workspace = true }
+cosmwasm-schema = { workspace = true }
+cw-storage-plus = { workspace = true }
+cw2 = { workspace = true }
+cw721 = { workspace = true }
+cw721-base = { workspace = true }
+
+# Serialization
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+# Error handling
+thiserror = { workspace = true }
+
+[dev-dependencies]
+cw-multi-test = { workspace = true }

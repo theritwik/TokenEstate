@@ -1,0 +1,28 @@
+{
+  "hub": "andr1hub123...",
+  "distributor": "andr1distributor456...",
+  "kernel": "andr1kernel789...",
+  "properties": {
+    "property_1": {
+      "id": 1,
+      "name": "Sunset Villa",
+      "nftAddress": "andr1nft123...",
+      "marketplaceAddress": "andr1marketplace456...",
+      "splitterAddress": "andr1splitter789...",
+      "vestingAddress": "andr1vesting012...",
+      "createdAt": "2025-08-15T10:30:00.000Z",
+      "txHash": "ABC123..."
+    }
+  },
+  "transactions": [
+    {
+      "hash": "DEF456...",
+      "type": "deploy_hub",
+      "timestamp": "2025-08-15T10:00:00.000Z",
+      "details": {
+        "codeId": 101,
+        "address": "andr1hub123..."
+      }
+    }
+  ]
+}
